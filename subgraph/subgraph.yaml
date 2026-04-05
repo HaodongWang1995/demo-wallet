@@ -1,0 +1,25 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MyLog
+    network: sepolia
+    source:
+      # 换成你在 Sepolia 上部署的 MyLog 地址；startBlock 换成该合约创建区块（Sepolia Etherscan 可查）
+      address: "0xb45858efa1e9E0Dd42caA774dDc27C6f9d2e47A3"
+      abi: MyLog
+      startBlock: 10589342
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - LogEntry
+      abis:
+        - name: MyLog
+          file: ./abis/MyLog.json
+      eventHandlers:
+        - event: Log(indexed address,string)
+          handler: handleLog
+      file: ./src/mapping.ts

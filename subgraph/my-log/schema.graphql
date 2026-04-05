@@ -1,0 +1,8 @@
+type Log @entity(immutable: true) {
+  id: Bytes!
+  sender: Bytes! # address
+  message: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}

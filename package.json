@@ -1,0 +1,12 @@
+{
+  "name": "contract-demo",
+  "private": true,
+  "scripts": {
+    "migrate:sepolia": "truffle migrate --network sepolia",
+    "migrate:sepolia-public": "truffle migrate --network sepolia_public"
+  },
+  "devDependencies": {
+    "@truffle/hdwallet-provider": "^2.1.15",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sepolia": {
+    "MyLog": {
+      "address": "0xb45858efa1e9E0Dd42caA774dDc27C6f9d2e47A3",
+      "startBlock": 10589342
+    }
+  }
+}

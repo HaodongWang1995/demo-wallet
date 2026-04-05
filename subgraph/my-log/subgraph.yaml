@@ -1,0 +1,26 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MyLog
+    network: sepolia
+    source:
+      address: "0xb45858efa1e9E0Dd42caA774dDc27C6f9d2e47A3"
+      abi: MyLog
+      startBlock: 10589342
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Log
+      abis:
+        - name: MyLog
+          file: ./abis/MyLog.json
+      eventHandlers:
+        - event: Log(indexed address,string)
+          handler: handleLog
+      file: ./src/my-log.ts

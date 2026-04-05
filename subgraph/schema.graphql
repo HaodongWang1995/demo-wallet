@@ -1,0 +1,8 @@
+type LogEntry @entity {
+  id: ID!
+  sender: Bytes!
+  message: String!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
